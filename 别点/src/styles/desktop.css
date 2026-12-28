@@ -1,0 +1,753 @@
+/* ===== 基础 ===== */
+:root,
+.win7 {
+  --w7-font: 12px 'Microsoft YaHei', 'SimSun', 'NSimSun', sans-serif;
+  --w7-light: 'Microsoft YaHei', 'SimSun', 'NSimSun', sans-serif;
+  --tb-h: 40px;
+}
+.win7 {
+  font-family: 'Microsoft YaHei', 'SimSun', 'NSimSun', sans-serif;
+}
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  font: var(--w7-font);
+  color: #000;
+  background: #000;
+  user-select: none;
+  -webkit-font-smoothing: subpixel-antialiased;
+  cursor: default;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: default;
+}
+.icon-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.win7 input,
+.win7 textarea {
+  user-select: text;
+}
+::selection {
+  background: #3399ff;
+  color: #fff;
+}
+
+/* Win7 滚动条：覆盖窗口内所有滚动区域 */
+.win7 ::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+.win7 ::-webkit-scrollbar-track {
+  background: linear-gradient(90deg, #e5e5e5, #f0f0f0 25%, #f5f5f5);
+}
+.win7 ::-webkit-scrollbar-track:horizontal {
+  background: linear-gradient(180deg, #e5e5e5, #f0f0f0 25%, #f5f5f5);
+}
+.win7 ::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #f3f3f3 0%, #eaeaea 48%, #dedede 50%, #d4d4d4 100%);
+  border: 1px solid #9c9c9c;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+.win7 ::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(180deg, #f3f3f3 0%, #eaeaea 48%, #dedede 50%, #d4d4d4 100%);
+}
+.win7 ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #eaf6fd 0%, #d9f0fc 48%, #bee6fd 50%, #a7d9f5 100%);
+  border-color: #3c7fb1;
+}
+.win7 ::-webkit-scrollbar-thumb:horizontal:hover {
+  background: linear-gradient(180deg, #eaf6fd 0%, #d9f0fc 48%, #bee6fd 50%, #a7d9f5 100%);
+}
+.win7 ::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(90deg, #dceefa 0%, #bfe2f5 48%, #98d1ef 50%, #6eb5dc 100%);
+  border-color: #2c628b;
+}
+.win7 ::-webkit-scrollbar-corner {
+  background: #f0f0f0;
+}
+
+/* 工具栏上的小图标按钮（清除 7.css 给普通 button 加的 75px 宽和默认边框） */
+.win7 button.tool-btn,
+.win7 button.tool-btn:not(:disabled):not(:hover),
+.win7 button.tool-btn:disabled {
+  flex: none;
+  width: 24px;
+  height: 22px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: none;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  transition: none;
+}
+.win7 button.tool-btn:disabled {
+  opacity: 0.72;
+}
+.win7 .tool-btn::before,
+.win7 .tool-btn::after {
+  content: none;
+}
+.win7 .tool-btn:not(:disabled):hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(214, 236, 254, 0.78) 48%, rgba(182, 220, 250, 0.82) 52%, rgba(212, 238, 255, 0.8));
+  border-color: rgba(60, 127, 177, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+.win7 .tool-btn:not(:disabled):active {
+  background: linear-gradient(180deg, rgba(196, 224, 246, 0.88), rgba(154, 202, 240, 0.9));
+  border-color: rgba(44, 98, 139, 0.85);
+}
+
+/* ===== 窗口（Windows 7 Aero Glass 真实还原） ===== */
+.w7-win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.22s cubic-bezier(0.55, 0.05, 0.68, 0.19),
+    opacity 0.22s;
+}
+.w7-win.is-fresh {
+  animation: w7-pop 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.w7-win.is-shrink {
+  transform: scale(0.05);
+  opacity: 0;
+}
+@keyframes w7-pop {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+.w7-win .window.glass {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  font-family: var(--w7-font);
+  border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.42);
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.56),
+    0 6px 20px rgba(0, 0, 0, 0.26),
+    0 2px 6px rgba(0, 0, 0, 0.16);
+  position: relative;
+  overflow: visible;
+}
+.w7-win .window.glass.active {
+  border-color: rgba(0, 0, 0, 0.68);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78),
+    0 12px 34px rgba(0, 0, 0, 0.48),
+    0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 毛玻璃底层模糊 */
+.w7-win .window.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  -webkit-backdrop-filter: blur(13px) saturate(1.5) brightness(1.06);
+  backdrop-filter: blur(13px) saturate(1.5) brightness(1.06);
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Aero 玻璃着色与标志性柔和斜向光带 */
+.w7-win .window.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  opacity: 1;
+  background:
+    linear-gradient(
+      125deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.28) 14%,
+      rgba(255, 255, 255, 0.06) 22%,
+      transparent 28%,
+      rgba(255, 255, 255, 0.18) 46%,
+      transparent 55%,
+      rgba(255, 255, 255, 0.22) 72%,
+      transparent 82%
+    ),
+    linear-gradient(180deg, rgba(236, 244, 252, 0.68) 0%, rgba(214, 226, 239, 0.56) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  z-index: -1;
+  pointer-events: none;
+}
+.w7-win .window.glass.active::before {
+  opacity: 1;
+  background:
+    linear-gradient(
+      125deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 12%,
+      rgba(255, 255, 255, 0.05) 20%,
+      transparent 26%,
+      rgba(255, 255, 255, 0.16) 44%,
+      transparent 52%,
+      rgba(255, 255, 255, 0.22) 68%,
+      rgba(255, 255, 255, 0.04) 76%,
+      transparent 82%
+    ),
+    linear-gradient(180deg, rgba(206, 232, 255, 0.58) 0%, rgba(154, 200, 242, 0.46) 28px, rgba(122, 178, 230, 0.44) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 0 18px rgba(255, 255, 255, 0.16);
+}
+
+/* 标题栏 */
+.w7-win .window.glass > .title-bar {
+  flex: none;
+  height: 29px;
+  box-sizing: border-box;
+  padding: 0 7px 0 8px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+  touch-action: none;
+}
+.w7-win.hide-title .window.glass > .title-bar {
+  height: 24px;
+  padding-bottom: 0;
+}
+.w7-win.has-tabs .window.glass > .title-bar {
+  height: 30px;
+  padding: 0 7px 0 7px;
+  align-items: flex-end;
+}
+
+.w7-win .tb-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  height: 100%;
+}
+.w7-win .title-bar-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-top: 0;
+  font-size: 9pt;
+  line-height: 18px;
+  color: #000;
+  /* 真实 Win7 标题文字背后的柔和白色 Aero 光晕，确保深浅壁纸都清晰可读 */
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.95),
+    0 0 10px rgba(255, 255, 255, 0.9),
+    0 0 14px rgba(255, 255, 255, 0.65);
+}
+.w7-win .window:not(.active) .title-bar-text {
+  color: rgba(24, 34, 46, 0.78);
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.8),
+    0 0 10px rgba(255, 255, 255, 0.55);
+}
+
+/* 右上角最小化/最大化/关闭按钮组：紧贴窗口顶边内沿 */
+.w7-win .window.glass > .title-bar > .title-bar-controls {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 0;
+  display: flex;
+  border-radius: 0 0 5px 5px;
+  border: 1px solid rgba(0, 0, 0, 0.32);
+  border-top: 0;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    1px 0 0 rgba(255, 255, 255, 0.35),
+    -1px 0 0 rgba(255, 255, 255, 0.35);
+}
+.w7-win .window.glass.active > .title-bar > .title-bar-controls {
+  border-color: rgba(0, 0, 0, 0.56);
+  background: transparent;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65),
+    1px 0 0 rgba(255, 255, 255, 0.45),
+    -1px 0 0 rgba(255, 255, 255, 0.45);
+}
+.w7-win .title-bar-controls button {
+  min-height: 19px;
+  height: 19px;
+  min-width: 28px;
+  border-right-color: rgba(0, 0, 0, 0.32);
+}
+.w7-win .window.active .title-bar-controls button {
+  border-right-color: rgba(0, 0, 0, 0.5);
+}
+.w7-win .title-bar-controls button[aria-label='Close'] {
+  min-width: 46px;
+}
+.w7-win .window:not(.active) .title-bar-controls button {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.w7-win .window:not(.active) .title-bar-controls button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+.w7-win .window:not(.active) .title-bar-controls button[aria-label='Close']:hover {
+  background-color: rgba(220, 74, 52, 0.85);
+}
+
+/* 客户区：四周 7px Aero 玻璃边框，内嵌 1px 深色线 + 1px 亮白光边 */
+.w7-win .window-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 7px 7px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(30, 52, 78, 0.58);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.56);
+  background: #f0f0f0;
+}
+.w7-win .window-body > * {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 资源管理器和 IE 的玻璃顶部延伸（DwmExtendFrameIntoClientArea） */
+.w7-win.glass-top .window-body {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin: 0 7px 7px;
+}
+.w7-win.is-max.glass-top .window-body {
+  margin: 0;
+}
+.w7-win.is-max.glass-top .exp-client,
+.w7-win.is-max.glass-top .brw-client {
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+/* 最大化：去掉圆角和外阴影，玻璃边框紧贴屏幕 */
+.w7-win.is-max {
+  transition: none;
+}
+.w7-win.is-max .window.glass {
+  border-radius: 0;
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.w7-win.is-max .window.glass::before,
+.w7-win.is-max .window.glass::after {
+  border-radius: 0;
+}
+.w7-win.is-max .window.glass > .title-bar {
+  border-radius: 0;
+}
+.w7-win.is-max .window-body {
+  margin: 0;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+/* 八个方向的缩放手柄 */
+.rz {
+  position: absolute;
+  z-index: 5;
+}
+.rz-n {
+  top: -3px;
+  left: 10px;
+  right: 10px;
+  height: 7px;
+  cursor: n-resize;
+}
+.rz-s {
+  bottom: -3px;
+  left: 10px;
+  right: 10px;
+  height: 7px;
+  cursor: s-resize;
+}
+.rz-e {
+  right: -3px;
+  top: 28px;
+  bottom: 10px;
+  width: 7px;
+  cursor: e-resize;
+}
+.rz-w {
+  left: -3px;
+  top: 28px;
+  bottom: 10px;
+  width: 7px;
+  cursor: w-resize;
+}
+.rz-ne {
+  top: -3px;
+  right: -3px;
+  width: 12px;
+  height: 28px;
+  cursor: ne-resize;
+}
+.rz-nw {
+  top: -3px;
+  left: -3px;
+  width: 12px;
+  height: 28px;
+  cursor: nw-resize;
+}
+.rz-se {
+  bottom: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  cursor: se-resize;
+}
+.rz-sw {
+  bottom: -4px;
+  left: -4px;
+  width: 14px;
+  height: 14px;
+  cursor: sw-resize;
+}
+
+/* 拖到屏幕边缘时的 Aero Snap 玻璃预览 */
+.snap-hint {
+  position: fixed;
+  z-index: 99900;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  background: rgba(165, 212, 255, 0.24);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 42px rgba(200, 232, 255, 0.35),
+    0 0 16px rgba(0, 0, 0, 0.25);
+  animation: snap-in 0.14s ease-out;
+}
+@keyframes snap-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ===== 桌面 ===== */
+.desktop {
+  position: fixed;
+  inset: 0 0 var(--tb-h) 0;
+  overflow: hidden;
+  background: #062653;
+  outline: none;
+}
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  background: #0b56a0 center / cover no-repeat;
+}
+.desktop.refreshing .dicon {
+  opacity: 0.25;
+}
+
+/* 真实 Windows 7 桌面图标：整块统一的圆角半透明玻璃高亮卡片 */
+.dicon {
+  position: absolute;
+  width: 80px;
+  min-height: 78px;
+  box-sizing: border-box;
+  padding: 5px 2px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  z-index: 1;
+}
+.dicon.drag {
+  opacity: 0.72;
+  z-index: 3;
+}
+.dicon:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(218, 238, 255, 0.2) 48%,
+    rgba(176, 218, 255, 0.26) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.26),
+    0 1px 3px rgba(0, 0, 0, 0.16);
+}
+.dicon.sel {
+  background: linear-gradient(
+    180deg,
+    rgba(220, 240, 255, 0.5) 0%,
+    rgba(164, 212, 255, 0.42) 48%,
+    rgba(128, 192, 252, 0.5) 100%
+  );
+  border-color: rgba(205, 232, 255, 0.92);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.48),
+    0 1px 4px rgba(0, 0, 0, 0.22);
+}
+.dicon.sel:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 245, 255, 0.58) 0%,
+    rgba(178, 220, 255, 0.5) 48%,
+    rgba(142, 200, 255, 0.58) 100%
+  );
+  border-color: rgba(226, 242, 255, 0.96);
+}
+.dicon-img {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.32));
+}
+.dicon-name {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 2px;
+  max-height: 28px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 9pt;
+  line-height: 14px;
+  color: #fff;
+  text-align: center;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.92),
+    0 0 4px rgba(0, 0, 0, 0.65);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.dicon.sel .dicon-name {
+  max-height: none;
+  -webkit-line-clamp: unset;
+}
+
+.marquee {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid #3399ff;
+  background: rgba(51, 153, 255, 0.26);
+  pointer-events: none;
+}
+
+/* ===== 开机 / 欢迎 / 关机画面 ===== */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: grid;
+  place-items: center;
+  background: #000;
+  outline: none;
+}
+.boot.logon,
+.boot.shutdown {
+  background: #144a8c;
+}
+.boot-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.boot-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.boot-orbs {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  animation: orb-spin 2.5s cubic-bezier(0.35, 0.1, 0.25, 1) forwards;
+}
+.boot-orbs i {
+  position: absolute;
+  left: calc(50% - 8px);
+  top: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  animation: orb-pulse 0.85s ease-in-out infinite alternate;
+}
+@keyframes orb-spin {
+  from {
+    transform: rotate(0) scale(1.75);
+  }
+  to {
+    transform: rotate(720deg) scale(0.72);
+  }
+}
+@keyframes orb-pulse {
+  from {
+    box-shadow: 0 0 12px 4px currentColor;
+    opacity: 0.6;
+  }
+  to {
+    box-shadow: 0 0 28px 12px currentColor;
+    opacity: 1;
+  }
+}
+.boot-text {
+  font-family: var(--w7-light);
+  font-size: 16pt;
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.5px;
+  animation: fade-in 1s ease-out both;
+}
+.boot-text.light {
+  font-size: 16pt;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.boot-copy {
+  position: fixed;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 9pt;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.4px;
+}
+
+/* 登录欢迎画面：Win7 玻璃头像框 + 左侧蓝色旋转环 + “欢迎” + 底部 Windows 7 水印 */
+.boot-avatar-frame {
+  padding: 6px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(160, 215, 255, 0.2) 50%, rgba(255, 255, 255, 0.14) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 6px 20px rgba(0, 0, 0, 0.35);
+  animation: fade-in 0.45s ease-out both;
+}
+.boot-avatar {
+  display: block;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+.boot-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: fade-in 0.5s ease-out both;
+}
+.boot-welcome {
+  font-family: var(--w7-light);
+  font-size: 22pt;
+  font-weight: 300;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.42);
+}
+.boot-brand {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+  font-size: 16pt;
+  font-weight: 300;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+}
+.boot-brand b {
+  font-weight: 600;
+}
+.boot-brand sub {
+  font-size: 9pt;
+  vertical-align: baseline;
+  margin-left: 3px;
+  opacity: 0.88;
+}
+.spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.22) 0deg,
+    rgba(130, 224, 255, 0.45) 140deg,
+    #3de0ff 260deg,
+    #ffffff 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+  filter: drop-shadow(0 1px 3px rgba(0, 42, 92, 0.55));
+  animation: rot 0.95s linear infinite;
+}
+@keyframes rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.power-btn {
+  padding: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transition: filter 0.2s;
+}
+.power-btn:hover {
+  filter: drop-shadow(0 0 18px rgba(120, 200, 255, 0.95));
+}

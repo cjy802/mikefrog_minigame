@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>奶蛙抠图合集</title>
+<style>
+  :root {
+    --bg:#f6f4ef; --fg:#1d1b17; --muted:#6d675d; --line:#ded8cc; --card:#fffdf8;
+    --check-a:#ffffff; --check-b:#e9e5dc;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#15130f; --fg:#f2ede2; --muted:#a49c8d; --line:#332e26; --card:#1e1b15;
+      --check-a:#2a251e; --check-b:#221e18;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; padding:32px 20px 64px; background:var(--bg); color:var(--fg);
+    font:15px/1.5 "PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  }
+  header { max-width:1280px; margin:0 auto 28px; }
+  h1 { margin:0 0 6px; font-size:24px; letter-spacing:.02em; }
+  p.sub { margin:0; color:var(--muted); }
+  .grid {
+    max-width:1280px; margin:0 auto; display:grid; gap:18px;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  }
+  .card { margin:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .tile {
+    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:12px;
+    background-image:linear-gradient(45deg,var(--check-b) 25%,transparent 25%,transparent 75%,var(--check-b) 75%),
+                     linear-gradient(45deg,var(--check-b) 25%,var(--check-a) 25%,var(--check-a) 75%,var(--check-b) 75%);
+    background-size:20px 20px; background-position:0 0,10px 10px;
+  }
+  .tile img { max-width:100%; max-height:100%; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(0,0,0,.12)); }
+  figcaption { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px 11px; font-size:13px; }
+  figcaption span { color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .flip {
+    flex:none; font:inherit; font-size:12px; color:var(--fg); background:transparent;
+    border:1px solid var(--line); border-radius:999px; padding:3px 10px; cursor:pointer;
+  }
+  .flip:hover { border-color:var(--muted); }
+  .flip.on { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  footer { max-width:1280px; margin:36px auto 0; color:var(--muted); font-size:12.5px; }
+  @media (max-width:480px) {
+    body { padding:22px 12px 48px; }
+    .grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>奶蛙抠图合集</h1>
+  <p class="sub">32 张 · 已去背景（透明 PNG）· 点“看原图”可对比源图 · GIF 取第一帧</p>
+</header>
+<main class="grid">
+      <figure class="card" data-orig="../emotes/奶蛙-侧立.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-侧立.png" alt="奶蛙-侧立"></div>
+        <figcaption><span>奶蛙-侧立</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-双V吐舌.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-双V吐舌.png" alt="奶蛙-双V吐舌"></div>
+        <figcaption><span>奶蛙-双V吐舌</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-吐舌比心.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-吐舌比心.png" alt="奶蛙-吐舌比心"></div>
+        <figcaption><span>奶蛙-吐舌比心</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-微愠.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-微愠.png" alt="奶蛙-微愠"></div>
+        <figcaption><span>奶蛙-微愠</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-托腮.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-托腮.png" alt="奶蛙-托腮"></div>
+        <figcaption><span>奶蛙-托腮</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-气鼓鼓.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-气鼓鼓.png" alt="奶蛙-气鼓鼓"></div>
+        <figcaption><span>奶蛙-气鼓鼓</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-点鼻.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-点鼻.png" alt="奶蛙-点鼻"></div>
+        <figcaption><span>奶蛙-点鼻</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-疑惑.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-疑惑.png" alt="奶蛙-疑惑"></div>
+        <figcaption><span>奶蛙-疑惑</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-红晕托颌.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-红晕托颌.png" alt="奶蛙-红晕托颌"></div>
+        <figcaption><span>奶蛙-红晕托颌</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-01.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-01.png" alt="奶蛙-表情-01"></div>
+        <figcaption><span>奶蛙-表情-01</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-02.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-02.png" alt="奶蛙-表情-02"></div>
+        <figcaption><span>奶蛙-表情-02</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-03.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-03.png" alt="奶蛙-表情-03"></div>
+        <figcaption><span>奶蛙-表情-03</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-04.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-04.png" alt="奶蛙-表情-04"></div>
+        <figcaption><span>奶蛙-表情-04</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-05.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-05.png" alt="奶蛙-表情-05"></div>
+        <figcaption><span>奶蛙-表情-05</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-06.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-06.png" alt="奶蛙-表情-06"></div>
+        <figcaption><span>奶蛙-表情-06</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-07.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-07.png" alt="奶蛙-表情-07"></div>
+        <figcaption><span>奶蛙-表情-07</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-08.gif">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-08.png" alt="奶蛙-表情-08"></div>
+        <figcaption><span>奶蛙-表情-08</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-09.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-09.png" alt="奶蛙-表情-09"></div>
+        <figcaption><span>奶蛙-表情-09</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-10.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-10.png" alt="奶蛙-表情-10"></div>
+        <figcaption><span>奶蛙-表情-10</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-11.jpeg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-11.png" alt="奶蛙-表情-11"></div>
+        <figcaption><span>奶蛙-表情-11</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-12.gif">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-12.png" alt="奶蛙-表情-12"></div>
+        <figcaption><span>奶蛙-表情-12</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-13.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-13.png" alt="奶蛙-表情-13"></div>
+        <figcaption><span>奶蛙-表情-13</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-14.gif">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-14.png" alt="奶蛙-表情-14"></div>
+        <figcaption><span>奶蛙-表情-14</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-15.gif">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-15.png" alt="奶蛙-表情-15"></div>
+        <figcaption><span>奶蛙-表情-15</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-16.gif">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-16.png" alt="奶蛙-表情-16"></div>
+        <figcaption><span>奶蛙-表情-16</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-17.gif">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-17.png" alt="奶蛙-表情-17"></div>
+        <figcaption><span>奶蛙-表情-17</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-18.jpg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-18.png" alt="奶蛙-表情-18"></div>
+        <figcaption><span>奶蛙-表情-18</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-19.gif">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-19.png" alt="奶蛙-表情-19"></div>
+        <figcaption><span>奶蛙-表情-19</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-20.jpg">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-20.png" alt="奶蛙-表情-20"></div>
+        <figcaption><span>奶蛙-表情-20</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-表情-21.gif">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-表情-21.png" alt="奶蛙-表情-21"></div>
+        <figcaption><span>奶蛙-表情-21</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-蹲坐托腮.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-蹲坐托腮.png" alt="奶蛙-蹲坐托腮"></div>
+        <figcaption><span>奶蛙-蹲坐托腮</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+      <figure class="card" data-orig="../emotes/奶蛙-露齿大笑.png">
+        <div class="tile"><img loading="lazy" src="./抠图/奶蛙-露齿大笑.png" alt="奶蛙-露齿大笑"></div>
+        <figcaption><span>奶蛙-露齿大笑</span><button class="flip" type="button">看原图</button></figcaption>
+      </figure>
+</main>
+<footer>来源：<a href="https://github.com/Orliss/nailong/tree/main/emotes">github.com/Orliss/nailong · emotes</a>（奶蛙民间素材仓库）。奶蛙是奶龙的 AI 二创变体，非官方 IP。</footer>
+<script>
+document.querySelectorAll('.card').forEach(card => {
+  const img = card.querySelector('.tile img');
+  const btn = card.querySelector('.flip');
+  const cut = img.getAttribute('src');
+  const orig = card.dataset.orig;
+  let showing = false;
+  btn.addEventListener('click', () => {
+    showing = !showing;
+    img.src = showing ? orig : cut;
+    btn.textContent = showing ? '看抠图' : '看原图';
+    btn.classList.toggle('on', showing);
+  });
+});
+</script>
+</body>
+</html>

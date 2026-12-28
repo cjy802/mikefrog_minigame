@@ -1,0 +1,54 @@
+{
+  "name": "bie-dian",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Windows 7 办公防广告生存模拟游戏",
+  "author": "BieDian Game",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:start": "electron .",
+    "build:exe": "vite build && electron-builder --win portable"
+  },
+  "dependencies": {
+    "7.css": "^0.21.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "electron": "^40.1.0",
+    "electron-builder": "^26.18.0",
+    "vite": "^8.4.2"
+  },
+  "build": {
+    "appId": "com.biedian.win7game",
+    "productName": "别点",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "别点-Windows便携版-v${version}.exe"
+    }
+  }
+}

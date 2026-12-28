@@ -1,0 +1,1155 @@
+/* ===== 任务栏（Windows 7 Aero Superbar 真实还原） ===== */
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--tb-h);
+  z-index: 100000;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(
+    180deg,
+    rgba(216, 234, 252, 0.42) 0%,
+    rgba(116, 166, 218, 0.44) 3%,
+    rgba(66, 118, 178, 0.5) 48%,
+    rgba(32, 76, 134, 0.62) 52%,
+    rgba(48, 102, 166, 0.54) 94%,
+    rgba(128, 182, 236, 0.48) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(1.65) brightness(1.04);
+  backdrop-filter: blur(18px) saturate(1.65) brightness(1.04);
+  border-top: 1px solid rgba(0, 0, 0, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  user-select: none;
+}
+
+/* 开始按钮（Start Orb）：带标志性悬停天蓝光晕 */
+.orb {
+  flex: none;
+  width: 52px;
+  display: grid;
+  place-items: center;
+  padding: 0 2px 0 4px;
+  border: 0;
+  background: none;
+  position: relative;
+  z-index: 2;
+}
+.orb-glow {
+  position: absolute;
+  inset: -4px 0 -4px 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 52%, rgba(112, 212, 255, 0.85) 0%, rgba(56, 164, 245, 0.45) 45%, transparent 72%);
+  opacity: 0;
+  transition: opacity 0.18s;
+  pointer-events: none;
+}
+.orb:hover .orb-glow {
+  opacity: 1;
+}
+.orb.on .orb-glow {
+  opacity: 0.7;
+}
+.orb-img {
+  position: relative;
+  display: block;
+  transition: filter 0.15s;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+.orb:hover .orb-img {
+  filter: brightness(1.18) contrast(1.04) drop-shadow(0 0 6px rgba(155, 228, 255, 0.95));
+}
+.orb:active .orb-img,
+.orb.on .orb-img {
+  filter: brightness(0.86) saturate(1.12) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+/* Superbar 任务按钮：固定程序无框，运行程序为 3D 玻璃砖，多窗口右侧叠层 */
+.tb-btns {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.tb-btn {
+  position: relative;
+  flex: 0 0 60px;
+  height: 38px;
+  margin-top: 1px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition:
+    background 0.14s,
+    box-shadow 0.14s,
+    border-color 0.14s;
+}
+.tb-btn .app-icon {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.42));
+}
+.tb-btn:hover {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(130, 214, 255, 0.52), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.12) 48%, rgba(0, 0, 0, 0.04) 52%, rgba(255, 255, 255, 0.16));
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.tb-btn:active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.1) 50%, rgba(255, 255, 255, 0.1));
+}
+/* 正在运行（非当前激活）：经典 Win7 半透明立体玻璃片 */
+.tb-btn.running {
+  border-color: rgba(0, 0, 0, 0.48);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(218, 238, 255, 0.16) 46%,
+    rgba(28, 62, 108, 0.14) 50%,
+    rgba(130, 185, 240, 0.22) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.tb-btn.running:hover {
+  background:
+    radial-gradient(ellipse at 50% 95%, rgba(145, 224, 255, 0.62), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(220, 240, 255, 0.22) 46%, rgba(45, 90, 145, 0.12) 50%, rgba(155, 212, 255, 0.34));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+}
+/* 同一程序开多个窗口：Win7 标志性的右侧层叠玻璃边 */
+.tb-btn.multi {
+  margin-right: 4px;
+}
+.tb-btn.multi::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  right: -5px;
+  width: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.48);
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(190, 220, 250, 0.16) 50%, rgba(120, 175, 230, 0.26));
+  box-shadow: inset -1px 1px 0 rgba(255, 255, 255, 0.42);
+}
+/* 当前激活窗口：明亮高光磨砂玻璃块 */
+.tb-btn.active {
+  border-color: rgba(0, 0, 0, 0.56);
+  background:
+    radial-gradient(ellipse at 50% 95%, rgba(215, 245, 255, 0.65), transparent 72%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(225, 244, 255, 0.36) 46%,
+      rgba(128, 178, 226, 0.28) 50%,
+      rgba(190, 232, 255, 0.46) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.58),
+    0 0 8px rgba(175, 230, 255, 0.38);
+}
+.tb-btn.active:hover {
+  background:
+    radial-gradient(ellipse at 50% 95%, rgba(235, 250, 255, 0.78), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(232, 246, 255, 0.44) 46%, rgba(140, 190, 236, 0.3) 50%, rgba(206, 238, 255, 0.54));
+}
+
+/* 悬停缩略图预览（Aero Peek Glass Popup） */
+.tb-thumb {
+  position: absolute;
+  bottom: 46px;
+  z-index: 8;
+  display: flex;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.62);
+  border-radius: 7px;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(255, 255, 255, 0.15) 70%, transparent 100%),
+    linear-gradient(180deg, rgba(212, 234, 254, 0.78), rgba(145, 190, 234, 0.72));
+  -webkit-backdrop-filter: blur(18px) saturate(1.55);
+  backdrop-filter: blur(18px) saturate(1.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.68),
+    0 8px 26px rgba(0, 0, 0, 0.48);
+  animation: fly-in 0.14s ease-out;
+}
+.thumb {
+  width: 192px;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.thumb:hover,
+.thumb.on {
+  border-color: rgba(255, 255, 255, 0.68);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(190, 224, 255, 0.28));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.thumb-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 18px;
+}
+.thumb-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9pt;
+  color: #000;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.95),
+    0 0 10px rgba(255, 255, 255, 0.85);
+}
+.thumb-x {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(110, 32, 22, 0.72);
+  background: linear-gradient(180deg, #f3a698, #df6e5a 48%, #c93b21 52%, #dc5a40);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.thumb:hover .thumb-x {
+  opacity: 1;
+}
+.thumb-x:hover {
+  background: linear-gradient(180deg, #ffbcb0, #f47a64 48%, #de2c0e 52%, #ef5838);
+  box-shadow:
+    0 0 6px rgba(255, 100, 75, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+.thumb-x::before,
+.thumb-x::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 7px;
+  height: 1.8px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.thumb-x::after {
+  transform: rotate(-45deg);
+}
+.thumb-stage {
+  height: 106px;
+  border-radius: 2px;
+  border: 1px solid rgba(30, 52, 78, 0.58);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.45);
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.st-exp-top,
+.st-ie-top {
+  height: 16px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: linear-gradient(180deg, #cfe4f9, #9fc7ee);
+}
+.st-exp-top i,
+.st-ie-top i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2f82d6;
+}
+.st-exp-top span,
+.st-ie-top span {
+  flex: 1;
+  height: 8px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.9);
+}
+.st-exp-cmd {
+  height: 10px;
+  background: linear-gradient(180deg, #f2f6fc, #dae6f5);
+  border-bottom: 1px solid #c5d3e3;
+}
+.st-exp-body {
+  flex: 1;
+  display: flex;
+}
+.st-exp-nav {
+  width: 44px;
+  padding: 6px 5px;
+  border-right: 1px solid #dfe6ef;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.st-exp-nav b {
+  height: 5px;
+  border-radius: 1px;
+  background: #c8d8ea;
+}
+.st-exp-list {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.st-exp-list > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.st-exp-list b {
+  height: 5px;
+  border-radius: 1px;
+  background: #dbe3ec;
+}
+.st-ie-page {
+  flex: 1;
+  padding: 12px 16px;
+  display: grid;
+  place-items: center;
+}
+.st-ie-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 24px);
+  gap: 6px;
+}
+.st-ie-tiles b {
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #eaf3fc, #cfe2f5);
+  border: 1px solid #bfd3e8;
+}
+.st-np-menu,
+.st-tm-menu {
+  height: 11px;
+  background: linear-gradient(180deg, #fff, #dbe3f2);
+  border-bottom: 1px solid #c6cdd8;
+}
+.st-np-lines {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.st-np-lines b {
+  height: 4px;
+  width: 78%;
+  background: #c6d0db;
+  border-radius: 1px;
+}
+.st-np-lines b:nth-child(2) {
+  width: 92%;
+}
+.st-np-lines b:nth-child(4) {
+  width: 55%;
+}
+.st-tm-grid {
+  flex: 1;
+  padding: 8px;
+  background: #f0f0f0;
+  display: flex;
+  gap: 6px;
+}
+.st-tm-bar {
+  width: 30px;
+  background: #000;
+  border: 1px solid #8e8f8f;
+}
+.st-tm-crt {
+  flex: 1;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 8px, #0a6b0a 8px 9px),
+    repeating-linear-gradient(90deg, transparent 0 8px, #0a6b0a 8px 9px),
+    #000;
+  border: 1px solid #8e8f8f;
+}
+.st-generic {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #fff, #e5eff9 80%);
+}
+
+/* 通知区域（托盘） */
+.tray {
+  margin-left: auto;
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  padding-right: 2px;
+}
+.tray-btn {
+  width: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  margin: 2px 0;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+.tray-chev {
+  width: 20px;
+  margin-right: 2px;
+}
+.tray-btn:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.1) 48%, rgba(0, 0, 0, 0.05) 52%, rgba(255, 255, 255, 0.14));
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+.tray-btn .app-icon {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+}
+.tray-btn.clock {
+  width: auto;
+  min-width: 72px;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  color: #fff;
+  font-size: 9pt;
+  line-height: 12px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* 右下角 Aero Peek “显示桌面”玻璃按钮 */
+.show-desk {
+  flex: none;
+  width: 15px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid rgba(0, 0, 0, 0.58);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06) 50%, rgba(0, 0, 0, 0.08) 52%, rgba(255, 255, 255, 0.12));
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset -1px 0 0 rgba(255, 255, 255, 0.22);
+}
+.show-desk:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(180, 224, 255, 0.22) 50%, rgba(120, 190, 255, 0.26) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 0 6px rgba(150, 220, 255, 0.6);
+}
+
+/* ===== 托盘弹层（Aero Glass 外框 + 洁白内嵌面板） ===== */
+.flyout {
+  position: absolute;
+  bottom: 46px;
+  z-index: 9;
+  padding: 7px;
+  color: #000;
+  font-size: 9pt;
+  border: 1px solid rgba(0, 0, 0, 0.64);
+  border-radius: 7px;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.28) 0%, transparent 42%, rgba(255, 255, 255, 0.14) 72%, transparent 100%),
+    linear-gradient(180deg, rgba(206, 232, 255, 0.72), rgba(132, 182, 232, 0.66));
+  -webkit-backdrop-filter: blur(18px) saturate(1.55);
+  backdrop-filter: blur(18px) saturate(1.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 10px 28px rgba(0, 0, 0, 0.46);
+  animation: fly-in 0.14s ease-out;
+}
+.fly-inner {
+  background: #fff;
+  border: 1px solid rgba(30, 52, 78, 0.58);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.48);
+  border-radius: 2px;
+  padding: 12px 14px 10px;
+}
+@keyframes fly-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.fly-clock {
+  right: 8px;
+}
+.fly-volume {
+  right: 86px;
+}
+.fly-volume .fly-inner {
+  padding: 10px 14px 8px;
+}
+.fly-network {
+  right: 92px;
+}
+.fly-action {
+  right: 112px;
+}
+
+/* 时钟与日历弹层 */
+.fly-date-link {
+  text-align: center;
+  color: #0066cc;
+  font-size: 9.5pt;
+  margin-bottom: 10px;
+}
+.fly-date-link:hover {
+  text-decoration: underline;
+  color: #3399ff;
+}
+.cal-split {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.cal-col {
+  width: 196px;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 6px;
+}
+.cal-ym {
+  color: #003399;
+  font-size: 9.5pt;
+}
+.cal-nav {
+  position: relative;
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: none;
+}
+.cal-nav:hover {
+  border-color: #7da2ce;
+  background: linear-gradient(180deg, #f3f9ff, #d5e8fc);
+}
+.cal-nav::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  border: 4px solid transparent;
+}
+.cal-nav.prev::after {
+  left: 5px;
+  border-right-color: #3a526a;
+}
+.cal-nav.next::after {
+  right: 5px;
+  border-left-color: #3a526a;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 27px);
+  grid-auto-rows: 22px;
+  gap: 1px;
+  text-align: center;
+  line-height: 20px;
+}
+.cal-wk {
+  color: #4a5a6a;
+  font-size: 8.5pt;
+  border-bottom: 1px solid #d5e1ee;
+  margin-bottom: 2px;
+}
+.cal-day {
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: #111;
+}
+.cal-day.out {
+  color: #9aa6b4;
+}
+.cal-day:hover:not(.today) {
+  border-color: #b8d6fb;
+  background: linear-gradient(180deg, #fafdff, #e5f2ff);
+}
+.cal-day.today {
+  border-color: #3399ff;
+  background: linear-gradient(180deg, #e5f3ff, #b8dcfb);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+}
+.clk-col {
+  width: 138px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 2px;
+}
+.analog-clock {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.14));
+}
+.clk-digital {
+  font-size: 11pt;
+  color: #1a2a3a;
+  margin-top: 2px;
+}
+.clk-weekday {
+  font-size: 9pt;
+  color: #556677;
+}
+.fly-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e4eaf1;
+  text-align: center;
+}
+.fly-foot span {
+  color: #0066cc;
+  font-size: 9pt;
+}
+.fly-foot span:hover {
+  text-decoration: underline;
+  color: #3399ff;
+}
+
+/* 音量弹层 */
+.vol-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.vol-top-ico {
+  filter: invert(1) brightness(0.35);
+}
+.vol-val {
+  font-size: 8.5pt;
+  color: #4a5a6a;
+}
+.vol-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.vol-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vol-track {
+  position: relative;
+  width: 5px;
+  height: 126px;
+  border-radius: 2px;
+  background: #e2e6ea;
+  border: 1px solid #a2abb5;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.16);
+}
+.vol-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #3bd652, #25b03e);
+}
+.vol-thumb {
+  position: absolute;
+  left: 50%;
+  width: 22px;
+  height: 10px;
+  margin: 0 0 -5px -11px;
+  border-radius: 2px;
+  border: 1px solid #6b7d90;
+  background: linear-gradient(180deg, #ffffff, #e5edf4 50%, #c8d8e8);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.vol-thumb:hover {
+  border-color: #3c7fb1;
+  background: linear-gradient(180deg, #f3fafe, #c7e6fb 50%, #9fd4f5);
+}
+.vol-ticks {
+  height: 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.vol-ticks i {
+  display: block;
+  width: 4px;
+  height: 1px;
+  background: #9aa5b0;
+}
+.vol-mute {
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+.vol-mute:hover {
+  border-color: #7da2ce;
+  background: linear-gradient(180deg, #f2f8ff, #d4e8fc);
+}
+.vol-mute .app-icon {
+  filter: invert(1) brightness(0.32);
+}
+.vol-mute.muted .app-icon {
+  filter: none;
+}
+
+.fly-section {
+  font-weight: 600;
+  color: #1e395b;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.net-item,
+.ac-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 2px;
+  min-width: 210px;
+}
+.net-ico-box {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.net-name {
+  font-weight: 600;
+  color: #111;
+}
+.fly-sub {
+  color: #556677;
+  font-size: 8.5pt;
+}
+
+/* ===== 开始菜单（Windows 7 Aero Glass 真实还原） ===== */
+.start-menu {
+  position: fixed;
+  left: 0;
+  bottom: var(--tb-h);
+  z-index: 99000;
+  display: flex;
+  width: 406px;
+  height: 492px;
+  box-sizing: border-box;
+  padding: 8px 8px 9px 8px;
+  gap: 8px;
+  /* 不裁剪溢出：让右上角 Win7 用户头像框经典地探出顶边一半 */
+  overflow: visible;
+  border: 1px solid rgba(0, 0, 0, 0.68);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, transparent 32%, rgba(255, 255, 255, 0.14) 55%, transparent 72%),
+    linear-gradient(180deg, rgba(64, 108, 162, 0.72) 0%, rgba(28, 62, 108, 0.78) 52%, rgba(18, 44, 84, 0.84) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.55);
+  backdrop-filter: blur(20px) saturate(1.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset -1px 0 0 rgba(255, 255, 255, 0.42),
+    4px -2px 22px rgba(0, 0, 0, 0.56);
+  animation: sm-in 0.13s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sm-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* 左侧：白色程序卡片 + 底部毛玻璃搜索框 */
+.sm-left-col {
+  flex: none;
+  width: 242px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sm-left {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 3px 3px;
+  border: 1px solid rgba(0, 0, 0, 0.56);
+  border-radius: 3px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 0 0 1px #fff;
+}
+.sm-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px;
+}
+.sm-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 8px 0 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #111;
+}
+.sm-item:hover {
+  background: linear-gradient(180deg, #f3f9ff 0%, #dbeeff 48%, #c7e4fd 52%, #d8ecfe 100%);
+  border-color: #7da2ce;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+.sm-name {
+  font-size: 9pt;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sm-empty {
+  padding: 14px 10px;
+  color: #6b7b8c;
+}
+.sm-all {
+  flex: none;
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  margin: 4px 2px 1px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #111;
+}
+.sm-all::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: -4px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #cbd8e6 14%, #cbd8e6 86%, transparent);
+}
+.sm-all:hover {
+  background: linear-gradient(180deg, #f3f9ff 0%, #dbeeff 48%, #c7e4fd 52%, #d8ecfe 100%);
+  border-color: #7da2ce;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+.sm-all-arrow {
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-left-color: #203c5a;
+}
+.sm-all-arrow.back {
+  border-left-color: transparent;
+  border-right-color: #203c5a;
+}
+
+/* 底部搜索框：直接嵌在深色毛玻璃底栏上 */
+.sm-search {
+  flex: none;
+}
+.sm-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  background: #fff;
+  border: 1px solid rgba(10, 28, 52, 0.78);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.34);
+}
+.sm-search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0 24px 0 7px;
+  font: var(--w7-font);
+  color: #000;
+  user-select: text;
+}
+.sm-search-box input::placeholder {
+  color: #5a6a7a;
+  font-style: italic;
+}
+.sm-search-ico {
+  position: absolute;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+/* 右侧透明深色毛玻璃栏 */
+.sm-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 2px 0;
+  position: relative;
+}
+
+/* 经典 Win7 顶部探出的 Aero 玻璃相框头像 */
+.sm-avatar-dock {
+  position: relative;
+  align-self: center;
+  margin-top: -36px;
+  margin-bottom: 10px;
+  width: 60px;
+  height: 60px;
+  padding: 5px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.62);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(205, 232, 255, 0.36) 46%,
+    rgba(110, 165, 220, 0.3) 52%,
+    rgba(195, 230, 255, 0.42) 100%
+  );
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.48),
+    0 4px 14px rgba(0, 0, 0, 0.48);
+  display: grid;
+  place-items: center;
+}
+.sm-avatar-inner {
+  width: 48px;
+  height: 48px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.42);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+}
+.sm-avatar-inner.is-folder-preview {
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+}
+
+.sm-sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: rgba(0, 0, 0, 0.32);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.sm-link {
+  display: flex;
+  align-items: center;
+  height: 29px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 9pt;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
+.sm-link:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(205, 232, 255, 0.16) 48%,
+    rgba(30, 70, 120, 0.16) 52%,
+    rgba(160, 210, 255, 0.26) 100%
+  );
+  border-color: rgba(215, 238, 255, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.sm-link.disabled {
+  color: rgba(255, 255, 255, 0.78);
+}
+.sm-spacer {
+  flex: 1;
+}
+
+/* 真实 Windows 7 半透明 Aero 玻璃“关机 | ▸”拆分按钮 */
+.sm-power {
+  position: relative;
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 2px 0 0;
+}
+.sm-power-btn,
+.sm-power-arrow {
+  height: 24px;
+  padding: 0;
+  color: #fff;
+  font-size: 9pt;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(10, 24, 44, 0.76);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(195, 224, 252, 0.22) 48%,
+    rgba(42, 82, 134, 0.32) 52%,
+    rgba(116, 174, 232, 0.34) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(0, 0, 0, 0.28);
+}
+.sm-power-btn {
+  padding: 0 14px;
+  border-radius: 3px 0 0 3px;
+}
+.sm-power-arrow {
+  width: 22px;
+  border-radius: 0 3px 3px 0;
+  border-left: 0;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 1px 2px rgba(0, 0, 0, 0.28);
+}
+.sm-power-btn:hover,
+.sm-power-arrow:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(204, 236, 255, 0.34) 48%,
+    rgba(56, 118, 188, 0.38) 52%,
+    rgba(148, 210, 255, 0.52) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 0 8px rgba(135, 212, 255, 0.62);
+}
+.sm-power-btn:active,
+.sm-power-arrow:active {
+  background: linear-gradient(180deg, rgba(160, 200, 240, 0.3), rgba(28, 62, 108, 0.45) 50%, rgba(70, 125, 185, 0.4));
+}
+.sm-power-arrow span {
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-left-color: #fff;
+  margin-left: 4px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+.sm-power-menu {
+  position: absolute;
+  left: calc(100% - 2px);
+  bottom: 0;
+  z-index: 9;
+}
+
+/* ===== 右键菜单 / 下拉菜单 ===== */
+.ctx-menu {
+  position: fixed;
+  z-index: 110000;
+}
+.win7 .menu-list {
+  min-width: 184px;
+  padding: 2px;
+  background: #f0f0f0;
+  border: 1px solid #979797;
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    3px 3px 6px rgba(0, 0, 0, 0.35);
+}
+.win7 .menu-list > [role='menuitem'] {
+  font-family: var(--w7-font);
+  font-size: 9pt;
+  height: 22px;
+  box-sizing: border-box;
+  align-items: center;
+}
+.win7 .menu-list > [role='menuitem'].has-divider {
+  height: auto;
+}
+.win7 .menu-list > [role='menuitem'] > [role='menu'] {
+  left: calc(100% - 3px);
+  top: -3px;
+}
+.menu-list .mi-icon,
+.menu-list .mi-check {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.menu-list .mi-check {
+  left: 8px;
+  font-size: 8.5pt;
+  color: #1c3a5e;
+}
+.win7 .menu-list .mi-text {
+  margin-left: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.win7 .menu-list .mi-text.bold {
+  font-weight: 700;
+}
+.win7 .menu-list .mi-hint {
+  margin-left: 24px;
+  color: #666;
+}

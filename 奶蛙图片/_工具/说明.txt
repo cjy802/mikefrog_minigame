@@ -1,0 +1,16 @@
+重新抠图说明
+============
+
+1. 需要 Python 3，安装依赖：
+   pip install opencv-python pillow numpy mediapipe
+
+2. 下载分割模型（约 250KB）到任意英文路径，例如：
+   C:\Users\<你>\AppData\Local\Temp\naiwa_models\selfie_segmenter.tflite
+   地址：
+   https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite
+
+3. 运行（把模型路径通过环境变量 NAIWA_MODEL 传进去，避免中文路径打不开）：
+   set NAIWA_MODEL=C:\Users\<你>\AppData\Local\Temp\naiwa_models\selfie_segmenter.tflite
+   python final_cutout.py ..\emotes ..\抠图
+
+脚本会在每行输出用的方法：mp+colour（模型+颜色）或 colour（纯颜色分割）。
