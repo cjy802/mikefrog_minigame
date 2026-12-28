@@ -93,6 +93,15 @@ npm run build:exe # 打包 Windows 便携版 exe 到 release/
 
 ## 克隆与下载注意事项
 
+### 0. 只想直接玩游戏？推荐去 Releases 下载（免装 Git LFS）
+
+不想克隆整个 1GB 仓库、也不想装 Git LFS 的话，直接打开 **[Releases v1.0.0](https://github.com/cjy802/mikefrog_minigame/releases/tag/v1.0.0)**，在 Assets 里点击对应文件即可下载（普通 HTTP 下载，不是 LFS 指针文件）：
+
+- `NaivaMerge.exe` —— 合成大奶蛙
+- `NaivaZuma.exe` —— 奶蛙祖玛
+- `NaivaDesktopPet.exe` —— 奶蛙桌宠
+- `BieDian-Portable-v1.0.0.exe` —— 别点！（Win7 桌面游戏）
+
 ### 1. 务必先安装 Git LFS 再克隆
 
 仓库中的 `.exe`、`.mp4`、`.dll`、`.node` 文件通过 **Git LFS** 托管。如果直接点 GitHub 的 `Download ZIP` 或在没有 LFS 的环境下克隆，`exe` 等文件只会下载到一百多字节的指针文本，无法运行！
